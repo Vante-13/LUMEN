@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEN | Finanzas inteligentes</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <main id="pantallaLogin" class="auth-screen">
+    <div class="auth-glow"></div>
+    <div class="auth-logo"><span>A</span><strong>LUMEN</strong></div>
+
+    <div class="auth-card">
+      <h1 id="tituloAuth">Bienvenido a LUMEN</h1>
+      <p id="subtituloAuth">Administra tus recursos y toma mejores decisiones financieras.</p>
+
+      <form id="formLogin">
+        <label>Correo electrónico</label>
+        <input type="email" id="loginCorreo" placeholder="correo@ejemplo.com" required>
+        <label>Contraseña</label>
+        <input type="password" id="loginContrasena" placeholder="Tu contraseña" required>
+        <button class="primary" type="submit">Iniciar sesión <span>→</span></button>
+      </form>
+
+      <div class="divider"><span>o</span></div>
+      <button id="btnMostrarRegistro" class="link-btn">Crear una cuenta</button>
+      <p class="demo-note">Demo: puedes crear una cuenta desde aquí.</p>
+    </div>
+  </main>
+
+  <!-- REGISTRO -->
+  <main id="pantallaRegistro" class="auth-screen hidden">
+    <div class="auth-logo"><span>A</span><strong>LUMEN</strong></div>
+    <div class="auth-card">
+      <h1>Crear cuenta</h1>
+      <p>Comienza a organizar tus finanzas.</p>
+      <form id="formRegistro">
+        <label>Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <label>Correo electrónico</label>
+        <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+        <label>Contraseña</label>
+        <input type="password" id="contrasena" placeholder="Mínimo 4 caracteres" minlength="4" required>
+        <button class="primary" type="submit">Crear cuenta <span>→</span></button>
+      </form>
+      <button id="btnVolverLogin" class="link-btn">← Ya tengo una cuenta</button>
+    </div>
+  </main>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <header class="navbar">
+      <div class="brand"><span class="brand-icon">A</span><strong>LUMEN</strong></div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Inicio</button>
+        <button class="nav-btn" data-section="gastos">Gastos</button>
+        <button class="nav-btn" data-section="reportes">Reportes</button>
+        <button class="nav-btn" data-section="administracion">Administración</button>
+        <button class="nav-btn" data-section="contador">Contador</button>
+        <button class="nav-btn" data-section="perfil">Perfil</button>
+      </nav>
+      <button id="btnCerrarSesion" class="logout">Salir</button>
+    </header>
+
+    <aside class="LUMEN-panel">
+      <div class="sparkle">✦</div>
+      <h3>¿Necesitas ayuda?</h3>
+      <p>LUMEN puede ayudarte a entender y organizar mejor tus finanzas.</p>
+      <button id="btnPreguntar" class="outline">Preguntar a LUMEN →</button>
+      <div class="mini-chat">
+        <div><span class="online"></span> LUMEN Asistente</div>
+        <div class="chat-message" id="chatPreview">Hola, ¿en qué puedo ayudarte?</div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TU RESUMEN</span>
+            <h1>Hola, <span id="saludoNombre">Usuario</span> 👋</h1>
+            <p>Aquí tienes una vista rápida de tus finanzas.</p>
+          </div>
+          <button id="btnDashboardGastos" class="primary small">+ Registrar gasto</button>
+        </div>
+
+        <div class="cards">
+          <div class="stat-card purple"><span>💰</span><small>Ingresos</small><strong id="dashboardIngreso">$0</strong></div>
+          <div class="stat-card red"><span>💸</span><small>Gastos</small><strong id="dashboardGastos">$0</strong></div>
+          <div class="stat-card green"><span>🟢</span><small>Disponible</small><strong id="dashboardDisponible">$0</strong></div>
+          <div class="stat-card blue"><span>🎯</span><small>Meta de ahorro</small><strong id="dashboardMeta">$0</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title"><h3>💡 Consejo de LUMEN</h3></div>
+            <p id="dashboardConsejo">Completa tu perfil financiero para recibir un consejo.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h3>📊 Estado financiero</h3></div>
+            <div class="progress"><div id="barraSalud"></div></div>
+            <p id="textoSalud">Sin datos todavía.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>🎯 Meta de ahorro</h3><button id="btnNuevaMeta" class="text-btn">Nueva meta</button></div>
+          <div id="metaDashboard" class="empty">No tienes una meta creada.</div>
+        </div>
+      </section>
+
+      <!-- GASTOS -->
+      <section id="gastos" class="section hidden">
+        <div class="section-head">
+          <div><span class="eyebrow">CONTROL</span><h1>Mis gastos</h1><p>Registra y controla en qué utilizas tu dinero.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>➕ Registrar gasto</h3>
+            <form id="formGasto">
+              <label>¿En qué gastaste?</label>
+              <input id="nombreGasto" placeholder="Ej: Almuerzo" required>
+              <label>Categoría</label>
+              <select id="categoriaGasto" required>
+                <option value="">Selecciona</option>
+                <option>Alimentación</option><option>Transporte</option><option>Hogar</option>
+                <option>Educación</option><option>Entretenimiento</option><option>Salud</option><option>Otros</option>
+              </select>
+              <label>Valor</label>
+              <input id="valorGasto" type="number" min="1" placeholder="25000" required>
+              <button class="primary" type="submit">Agregar gasto</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h3>📋 Gastos registrados</h3><strong id="totalGastos">$0</strong></div>
+            <div id="listaGastos" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTES -->
+      <section id="reportes" class="section hidden">
+        <div class="section-head"><div><span class="eyebrow">ANÁLISIS</span><h1>Reportes</h1><p>Entiende cómo estás utilizando tu dinero.</p></div></div>
+        <div class="cards">
+          <div class="stat-card purple"><small>Ingresos</small><strong id="reporteIngresos">$0</strong></div>
+          <div class="stat-card red"><small>Gastos</small><strong id="reporteGastos">$0</strong></div>
+          <div class="stat-card green"><small>Disponible</small><strong id="reporteDisponible">$0</strong></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><h3>📌 Gastos por categoría</h3><div id="listaCategorias"></div></div>
+          <div class="panel"><h3>💡 Análisis de LUMEN</h3><p id="reporteConsejo">Registra gastos para obtener un análisis.</p></div>
+        </div>
+      </section>
+
+      <!-- ADMINISTRACION -->
+      <section id="administracion" class="section hidden">
+        <div class="section-head"><div><span class="eyebrow">APRENDE</span><h1>Administración</h1><p>Herramientas sencillas para mejorar tus decisiones.</p></div></div>
+        <div class="admin-grid">
+          <article class="admin-card"><span>💰</span><h3>Organiza tus ingresos</h3><p>Identifica cuánto dinero entra y asígnalo a prioridades.</p><button class="outline btnAdmin" data-topic="ingresos">Ver ejemplo</button></article>
+          <article class="admin-card"><span>💸</span><h3>Controla tus gastos</h3><p>Diferencia necesidades de gastos que puedes reducir.</p><button class="outline btnAdmin" data-topic="gastos">Ver ejemplo</button></article>
+          <article class="admin-card"><span>🎯</span><h3>Crea metas de ahorro</h3><p>Divide una meta grande en pequeños objetivos alcanzables.</p><button class="outline btnAdmin" data-topic="metas">Ver ejemplo</button></article>
+          <article class="admin-card"><span>🏪</span><h3>Separa tu negocio</h3><p>No mezcles el dinero personal con el dinero del negocio.</p><button class="outline btnAdmin" data-topic="negocio">Ver ejemplo</button></article>
+        </div>
+      </section>
+
+      <!-- CONTADOR -->
+      <section id="contador" class="section hidden">
+        <div class="section-head"><div><span class="eyebrow">HERRAMIENTA</span><h1>Contador LUMEN</h1><p>Calcula rápidamente totales y porcentajes.</p></div></div>
+        <div class="calculator panel">
+          <input id="calcA" type="number" placeholder="Primer valor">
+          <select id="calcOp"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="%">% del valor</option></select>
+          <input id="calcB" type="number" placeholder="Segundo valor">
+          <button id="btnCalcular" class="primary">Calcular</button>
+          <div id="resultadoCalc" class="calc-result">Resultado: —</div>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="perfil" class="section hidden">
+        <div class="section-head"><div><span class="eyebrow">CUENTA</span><h1>Mi perfil</h1><p>Consulta y actualiza tu información financiera.</p></div></div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>👤 Información</h3>
+            <p><b>Nombre:</b> <span id="perfilNombre">—</span></p>
+            <p><b>Correo:</b> <span id="perfilCorreo">—</span></p>
+          </div>
+          <div class="panel">
+            <h3>💙 Finanzas</h3>
+            <p><b>Ingreso mensual:</b> <span id="perfilIngreso">$0</span></p>
+            <p><b>Gastos mensuales:</b> <span id="perfilGastos">$0</span></p>
+            <p><b>Disponible:</b> <span id="perfilDisponible">$0</span></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>⚙️ Perfil financiero</h3>
+          <form id="formFinanzas">
+            <label>Ingreso mensual aproximado</label><input id="ingreso" type="number" min="0" required>
+            <label>Gastos mensuales aproximados</label><input id="gastos" type="number" min="0" required>
+            <label>Objetivo principal</label>
+            <select id="objetivo" required><option value="">Selecciona</option><option value="ahorrar">Ahorrar dinero</option><option value="controlar">Controlar mis gastos</option><option value="negocio">Mejorar mi negocio</option><option value="organizar">Organizar mis finanzas</option></select>
+            <button class="primary" type="submit">Guardar información</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL META -->
+  <div id="modalMeta" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="modalMeta">×</button>
+      <h2>🎯 Nueva meta</h2>
+      <form id="formMeta">
+        <label>Nombre de la meta</label><input id="metaNombre" placeholder="Ej: Computador" required>
+        <label>Valor objetivo</label><input id="metaObjetivo" type="number" min="1" required>
+        <label>Valor ahorrado</label><input id="metaAhorrado" type="number" min="0" value="0" required>
+        <button class="primary" type="submit">Guardar meta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CHAT -->
+  <div id="modalChat" class="modal hidden">
+    <div class="modal-card chat-modal">
+      <button class="modal-close" data-close="modalChat">×</button>
+      <h2>✨ LUMEN Asistente</h2>
+      <div id="chatMessages" class="chat-messages"><div class="bot">Hola. Soy LUMEN. Pregúntame sobre ahorro, gastos, presupuesto o metas.</div></div>
+      <form id="formChat" class="chat-form">
+        <input id="chatInput" placeholder="Escribe tu pregunta..." required>
+        <button class="primary" type="submit">Enviar</button>
+      </form>
+      <small>LUMEN es un asistente de demostración; verifica información financiera importante.</small>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
